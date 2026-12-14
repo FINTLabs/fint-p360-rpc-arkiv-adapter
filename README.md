@@ -32,6 +32,7 @@ alongside the runtime's existing trusted root certificates. See
 | fint.kulturminne.tilskudd-fartoy.achive-code-type     |                                          |               |
 | fint.kulturminne.tilskudd-fartoy.intitial-case-status | `B`                                      |               |
 | fint.arkiv.arkivressurs                                | `false`                                  | Set to `true` to enable fetching arkivressurs. |
+| fint.administrasjon.fiktiv-personalressurs             | `false`                                  | Serve Personalressurs and Person from P360 contacts via the personal provider. |
 
 ## How to set custom document archive on journal post
 

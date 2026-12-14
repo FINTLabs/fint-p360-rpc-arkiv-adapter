@@ -2,7 +2,10 @@ package no.novari.fint.p360.data.utilities;
 
 import lombok.extern.slf4j.Slf4j;
 import no.novari.fint.model.felles.kodeverk.iso.Landkode;
-import no.novari.fint.model.felles.kompleksedatatyper.*;
+import no.novari.fint.model.felles.kompleksedatatyper.Identifikator;
+import no.novari.fint.model.felles.kompleksedatatyper.Kontaktinformasjon;
+import no.novari.fint.model.felles.kompleksedatatyper.Periode;
+import no.novari.fint.model.felles.kompleksedatatyper.Personnavn;
 import no.novari.fint.model.resource.Link;
 import no.novari.fint.model.resource.felles.kompleksedatatyper.AdresseResource;
 import no.p360.model.CaseService.Address;
@@ -12,6 +15,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -57,6 +61,9 @@ public enum FintUtils {
     }
 
     public static Date parseIsoDate(String value) {
+        if (value.endsWith("Z")) {
+            return Date.from(Instant.parse(value));
+        }
         ZonedDateTime zonedDateTime = ZonedDateTime.parse(value, formatter);
         return Date.from(zonedDateTime.toInstant());
     }

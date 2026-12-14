@@ -8,6 +8,7 @@ import no.novari.fint.p360.repository.PersonalressursRepository;
 import no.p360.model.ContactService.ContactPerson;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +16,10 @@ import org.springframework.stereotype.Service;
 @ConditionalOnProperty(name = "fint.arkiv.arkivressurs", havingValue = "true")
 public class ArkivressursFactory {
 
-    @Autowired
+    @Value("${fint.administrasjon.fiktiv-personalressurs:false}")
+    private boolean fiktivPersonalressurs;
+
+    @Autowired(required = false)
     private PersonalressursRepository personalressursRepository;
 
     public ArkivressursResource toFintResource(ContactPerson contactPerson) {
@@ -27,12 +31,15 @@ public class ArkivressursFactory {
                 .map(FintUtils::createIdentifikator)
                 .ifPresent(arkivressurs::setKildesystemId);
 
-
-        personalressursRepository.getByEmail(contactPerson.getEmail()).ifPresent(
-                personalressurs -> arkivressurs.addPersonalressurs(
-                        Link.with(Personalressurs.class, "ansattnummer",
-                                personalressurs.getAnsattnummer().getIdentifikatorverdi()))
-        );
+        if (fiktivPersonalressurs) {
+            String recno = contactPerson.getRecno().toString();
+            arkivressurs.addPersonalressurs(Link.with(Personalressurs.class, "ansattnummer", recno));
+        } else {
+            personalressursRepository.getByEmail(contactPerson.getEmail())
+                    .map(p -> p.getAnsattnummer().getIdentifikatorverdi())
+                    .map(Link.apply(Personalressurs.class, "ansattnummer"))
+                    .ifPresent(arkivressurs::addPersonalressurs);
+        }
 
         return arkivressurs;
     }

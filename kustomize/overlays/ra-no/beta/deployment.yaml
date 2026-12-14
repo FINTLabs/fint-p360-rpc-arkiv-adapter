@@ -23,12 +23,15 @@ spec:
             - {name: fint.adapter.reject-unknown-events, value: 'false'}
 
             - {name: fint.arkiv.arkivressurs, value: "true"}
+            - {name: fint.administrasjon.fiktiv-personalressurs, value: "true"}
 
             - {name: fint.client.base-url, value: https://beta.felleskomponent.no}
 
             - {name: fint.adapter.endpoints.providers.kodeverk, value: https://beta.felleskomponent.no/arkiv/kodeverk/provider}
             - {name: fint.adapter.endpoints.providers.noark, value: https://beta.felleskomponent.no/arkiv/noark/provider}
             - {name: fint.adapter.endpoints.providers.kulturminne, value: https://beta.felleskomponent.no/arkiv/kulturminnevern/provider}
+            - {name: fint.adapter.endpoints.providers.personal, value: https://beta.felleskomponent.no/administrasjon/personal/provider}
+
             - {name: fint.case.defaults.tilskuddfartoy.title.cases, value: '${kallesignal} - ${fartoyNavn} - Tilskudd - Kulturminne-ID ${kulturminneId} - Søknadsnr. ${soknadsnummer.identifikatorverdi}'}
             - {name: fint.case.defaults.tilskuddfartoy.field.CF_KulturminneID, value: '${kulturminneId}'}
             - {name: fint.case.defaults.tilskuddfartoy.saksmappeType, value: 'Sak'}
