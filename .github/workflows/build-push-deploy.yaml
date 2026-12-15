@@ -26,13 +26,13 @@ jobs:
     strategy:
       matrix:
         org:
-          #- agderfk-no
+          - agderfk-no
           - ra-no
-          #- trondelagfylke-no
-          #- telemarkfylke-no
-          #- vestfoldfylke-no
-          #- ffk-no
-          #- tromsfylke-no
+          - trondelagfylke-no
+          - telemarkfylke-no
+          - vestfoldfylke-no
+          - ffk-no
+          - tromsfylke-no
     with:
       tags: ${{ needs.build-push.outputs.tags }}
       environment: beta
